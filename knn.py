@@ -13,9 +13,20 @@ X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=1234
 )
 
-knn = KNeighborsClassifier(n_neighbors=6)
-knn.fit(X_train, y_train)
-y_pred = knn.predict(X_test)
-# 정확도를 계산한다.
-scores = metrics.accuracy_score(y_test, y_pred)
-print(scores)
+#최적의 k값 찾기
+max_accuracy = 0
+best_k = 0
+for k in range(1,12,2):
+    knn = KNeighborsClassifier(n_neighbors=k)
+    knn.fit(X_train, y_train)
+    y_pred = knn.predict(X_test)
+    # 정확도를 계산한다.
+    accuracy = metrics.accuracy_score(y_test, y_pred)
+    print(k, accuracy)
+    if accuracy > max_accuracy:
+        best_k = k
+        max_accuracy = accuracy
+
+print(best_k)
+print(max_accuracy)
+    
